@@ -4,6 +4,7 @@
 - [ ] Abell Components ([#27](https://github.com/abelljs/abell/issues/27))
   - [ ] Ability to decide in which bundle the css and js of abell components will go
 - [ ] i18n out of the box ([#17](https://github.com/abelljs/abell/issues/17))
+- [ ] A bridge between Client-side scripting of Abell and frontend frameworks (draft)
 - [x] Adding prefetch and preloads at build-time
 - [x] Custom template engine (Easier syntax and the code should look familiar)
 - [x] Import Markdown, JSON, JS files
