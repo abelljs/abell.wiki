@@ -2,6 +2,7 @@
 - [x] Plugins
 - [ ] Wrapper for client-side code ([#18](https://github.com/abelljs/abell/issues/18))
 - [ ] Abell Components ([#27](https://github.com/abelljs/abell/issues/27))
+  - [ ] Ability to decide in which bundle the css and js of abell components will go
 - [ ] i18n out of the box ([#17](https://github.com/abelljs/abell/issues/17))
 - [x] Adding prefetch and preloads at build-time
 - [x] Custom template engine (Easier syntax and the code should look familiar)
