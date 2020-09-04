@@ -1,12 +1,17 @@
 # Roadmap
 - [x] Plugins
 - [ ] Wrapper for client-side code ([#18](https://github.com/abelljs/abell/issues/18))
-- [ ] Abell Components ([#27](https://github.com/abelljs/abell/issues/27))
-  - [ ] Ability to decide in which bundle the css and js of abell components will go
+- [x] Abell Components ([#27](https://github.com/abelljs/abell/issues/27))
+  - [x] Ability to decide in which bundle the css and js of abell components will go
 - [ ] i18n out of the box ([#17](https://github.com/abelljs/abell/issues/17))
-- [ ] A bridge between Client-side scripting of Abell and frontend frameworks (draft)
+- [ ] A bridge between Client-side scripting of Abell and frontend frameworks (DRAFT)
 - [x] Adding prefetch and preloads at build-time
 - [x] Custom template engine (Easier syntax and the code should look familiar)
 - [x] Import Markdown, JSON, JS files
 - [x] Global and local configurations
 - [x] Build-time faster than Jekyll
+- [ ] AST based implementation for renderer to make it more reliable
+- [ ] Multiple Components in Single File ([#71](https://github.com/abelljs/abell/issues/71))
+- [ ] ESLint Plugin
+- [ ] Minify Build Output ([#63](https://github.com/abelljs/abell/issues/63))
+- [ ] Inlined Markdown with ability to import from source ([#65](https://github.com/abelljs/abell/issues/65))
