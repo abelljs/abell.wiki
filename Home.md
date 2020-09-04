@@ -1,2 +1,2 @@
 - [Roadmap](Roadmap)
-- [Abell Core Team](Core Team)
+- [Abell Core Team](Core-Team)
