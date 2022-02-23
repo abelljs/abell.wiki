@@ -102,7 +102,7 @@ One more change that was made in the internal implementation was that now instea
 {{
   const path = require('path');
 }}
-<body>{{ path.join('hi', 'hello' }}</body>
+<body>{{ path.join('hi', 'hello') }}</body>
 
 // output
 <body>hi/hello</body>
@@ -114,7 +114,7 @@ One more change that was made in the internal implementation was that now instea
 {{
   import path from 'path';
 }}
-<body>{{ path.join('hi', 'hello' }}</body>
+<body>{{ path.join('hi', 'hello') }}</body>
 
 // output
 import { e } from 'abell/dist/internal-utils';
@@ -126,7 +126,29 @@ export default html;
 
 Since most of our tools are built for JavaScript and not for HTML, this change in target language opens up a lot of opportunities for abell to integrate with rest of the libraries. This is also one of the reasons why `import` is working now and even allows vite plugins to work.
 
-In future, I can also explore building it for cloudflare workers 😉 
-
 Check out the [First Abell v1 Draft Release](https://github.com/abelljs/abell/releases/tag/abell-v1.0.0-alpha.10) for more information on v1.
- 
+
+Since the target is to make the Abell integratable, we'll be dropping Abell Components from v1. There will be a way to write component but it may not cover lots of features and will be a bit low-level.
+
+Currently, in Abell v1, you can write basic components like this-
+```vue
+// importing of the component
+{{
+  import navbar from './navbar.abell';
+}}
+<body>
+  {{ navbar }} // without props
+  {{ navbar({hello: 'hi'}) }} // with props
+</body>
+```
+
+```vue
+// component code
+<nav>{{ 'hello'.toUpperCase() }}</nav>
+```
+
+This is an attempt to go back to the initial philosophy of having syntax that does not need documentation (though it will have one don't worry 🙈)
+
+## Closing Thoughts
+
+I hope this article helps in understanding some decision behind the change
