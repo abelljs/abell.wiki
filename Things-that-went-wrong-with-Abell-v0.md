@@ -115,7 +115,9 @@ One more change that was made in the internal implementation was that now instea
   import path from 'path';
 }}
 <body>{{ path.join('hi', 'hello') }}</body>
+```
 
+```js
 // output
 import { e } from 'abell/dist/internal-utils';
 import path from 'path';
@@ -147,8 +149,12 @@ Currently, in Abell v1, you can write basic components like this-
 <nav>{{ 'hello'.toUpperCase() }}</nav>
 ```
 
-This is an attempt to go back to the initial philosophy of having syntax that does not need documentation (though it will have one don't worry 🙈)
+This is an attempt to go back to the initial philosophy of having a syntax that does not need documentation (though it will have one, don't worry 🙈)
 
 ## Closing Thoughts
 
-I hope this article helps in understanding some decision behind the change
+I am really not sure the information in this post is going to help but I hope it does? 
+
+A hugeeee shoutout to Vite team!! Do check out [Vite](https://vitejs.dev/) and if you're using it in your projects, try sponsoring someone from their team if possible.
+
+
