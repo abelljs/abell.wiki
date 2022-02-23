@@ -80,9 +80,53 @@ Another solution is to make the tool integratable with the rest of the ecosystem
 
 So far the Abell v0 has been doing the work of bundler, dev-server, compiler, and transpiler. This will mean, to make it integrate with ecosystem, Abell would've needed manual changes in every part of it. This was definitely not the solution I was looking for since it is practically impossible to rebuild everything and make it work with existing libraries.
 
-After brainstorming, experimentation, a vacation, a large break from coding, and binge-watching kdrama on Netflix, I finally decided to use a bundler. In our JavaScript ecosystem, bundlers are a central piece that can connect to everything. They can handle dev-server, hot reloads, they have configs and plugins that we can use, Frameworks can connect to them well, and its easier to integrate things like babel, typescript in them.
+After brainstorming, experimentation, a vacation, a large break from coding, and binge-watching kdrama on Netflix, I finally decided to use a bundler. In the JavaScript ecosystem, bundlers are a central piece that can connect to everything. They can handle dev-server, hot reloads, they have configs and plugins that we can use, Frameworks can connect to them well, and its easier to integrate things like babel, typescript in them.
 
 Using bundler for SSG wasn't very easy few years back when I started the project. Webpack configurations are hard and confusing. There were not much of the SSGs I could find who were using webpack. It also majorly deals with JavaScript. I needed something that can also deal with HTML.
 
 But now we have Vite!! Andd not to sound dramatic but Vite is probably the best piece of software I've ever seen!! Vite allows to set multiple HTML entry files and most things like TypeScript, JSX-to-JS, work out of the box!! The plugins are absolute bestt! I was surprised to see how many things 'just worked' without any efforts.
 
+## Vite-based SSG
+
+By using Vite as base, I can just half of the abell codebase. The dev-server, live-reload, integration with frameworks, bundling, minification, transpiling, everything is handled by vite.
+
+If you've been following the abell v0's progress, you might know that abell v0 repo is currently split into 2 npm packages, `abell` and `abell-renderer` where `abell-renderer` is a template engine and `abell` is an SSG. 
+
+With Vite, the code has gotten so easy that I just deleted the entire `abell` codebase and moved `abell-renderer` to `abell` for v1. Check out `one` branch on `abell` repo. `abell-renderer` will be deprecated after release of v1.
+
+One more change that was made in the internal implementation was that now instead of compiling to HTML, Abell compiles to JS.
+
+### In v0
+```vue
+// input
+{{
+  const path = require('path');
+}}
+<body>{{ path.join('hi', 'hello' }}</body>
+
+// output
+<body>hi/hello</body>
+```
+
+### In v1
+```vue
+// input
+{{
+  import path from 'path';
+}}
+<body>{{ path.join('hi', 'hello' }}</body>
+
+// output
+import { e } from 'abell/dist/internal-utils';
+import path from 'path';
+
+export const html = (props) => `<body>${e(path.join('hi', 'hello'))}</body>`
+export default html;
+```
+
+Since most of our tools are built for JavaScript and not for HTML, this change in target language opens up a lot of opportunities for abell to integrate with rest of the libraries. This is also one of the reasons why `import` is working now and even allows vite plugins to work.
+
+In future, I can also explore building it for cloudflare workers 😉 
+
+Check out the [First Abell v1 Draft Release](https://github.com/abelljs/abell/releases/tag/abell-v1.0.0-alpha.10) for more information on v1.
+ 
